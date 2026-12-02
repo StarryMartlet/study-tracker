@@ -1,27 +1,48 @@
 # Study Discipline Tracker
 
-A small web app I use to keep my study routine consistent while working and studying BSc (Hons) Computing & IT at The Open University.
+A small Python app I use to keep my study routine consistent while working and studying BSc (Hons) Computing & IT at The Open University.
 
-**Live app:** https://starrymartlet.github.io/study-tracker/
+Built with **Python**, **SQL (SQLite)** and **Streamlit**. Data can be exported to **CSV** for analysis in **Power BI**.
 
 ## Features
 
-- Daily session log: date, subject, minutes, notes, and whether I pushed work to GitHub
+- Log study sessions: date, subject, minutes, notes, and whether I pushed work to GitHub
 - Current and best streak, weekly goal progress, total hours
 - 20-week activity heatmap
-- Minutes per day (last 14 days), stacked by subject
+- Minutes per day for the last 14 days, by subject
 - Time by subject
 - Progress bars for the materials I'm working through
-- Export to **CSV** for analysis in **Power BI**, and to **Markdown** for a learning log
+- Download all sessions as CSV for Power BI
 
-## Tech
+## How it works
 
-- HTML, CSS and vanilla JavaScript, no frameworks
-- Charts drawn with SVG
-- Data saved in the browser with `localStorage`
-- Hosted on GitHub Pages
+| File | What it does |
+|---|---|
+| `schema.sql` | Creates the two tables: `sessions` and `materials` |
+| `db.py` | All database work: inserts, updates and SQL queries (`GROUP BY`, `SUM`, `WHERE`) |
+| `app.py` | The Streamlit interface: forms, metrics and charts |
+
+Example query from `db.py` — total minutes per subject:
+
+```sql
+SELECT subject, SUM(minutes) AS minutes
+FROM sessions
+GROUP BY subject
+ORDER BY minutes DESC;
+```
+
+## Run it locally
+
+```bash
+git clone https://github.com/StarryMartlet/study-tracker.git
+cd study-tracker
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+The database file `study.db` is created automatically on first run and is not committed to the repo.
 
 ## Next
 
 - Build a Power BI dashboard from the exported CSV
-- Add weekly summary view
+- Add a weekly summary view
